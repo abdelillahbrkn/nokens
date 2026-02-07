@@ -1,0 +1,225 @@
+:root {
+    --barbie-hot: #E0218A;
+    --barbie-soft: #FFC0CB;
+    --barbie-white: #FFF0F5;
+    --text-color: #590d35;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--barbie-soft);
+    background-image: radial-gradient(var(--barbie-white) 15%, transparent 16%), radial-gradient(var(--barbie-white) 15%, transparent 16%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; 
+}
+
+/* --- ENVELOPE STYLES --- */
+.envelope-container {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.envelope-container:hover {
+    transform: scale(1.05);
+}
+
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: var(--barbie-hot);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.lid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #FF69B4; 
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out, z-index 0.6s;
+    z-index: 20;
+}
+
+.pocket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    border-style: solid;
+    border-width: 100px 150px 0 150px;
+    border-color: transparent var(--barbie-hot) var(--barbie-hot) var(--barbie-hot);
+    border-bottom: 100px solid #C71585;
+    border-top: 100px solid transparent;
+}
+
+.letter-preview {
+    width: 90%;
+    height: 90%;
+    background: white;
+    position: absolute;
+    bottom: 0;
+    border-radius: 5px 5px 0 0;
+    transition: transform 0.6s ease 0.4s;
+    z-index: 12;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 20px;
+}
+
+.letter-preview h2 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--barbie-hot);
+    font-size: 2rem;
+}
+
+.seal {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 21;
+    transition: opacity 0.4s;
+}
+
+.envelope-container.open .lid {
+    transform: rotateX(180deg);
+    z-index: 11; 
+}
+
+.envelope-container.open .seal {
+    opacity: 0;
+}
+
+.envelope-container.open .letter-preview {
+    transform: translateY(-60px);
+}
+
+/* --- FULL SCREEN OVERLAY --- */
+.full-screen-invite {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none; 
+    transition: opacity 0.8s ease 0.6s;
+    overflow-y: auto;
+}
+
+.full-screen-invite.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.invite-content {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px 20px;
+    text-align: center;
+    min-height: 100vh;
+    border: 15px solid var(--barbie-soft);
+    background: radial-gradient(circle, #fff 0%, #fff0f5 100%);
+    position: relative;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--barbie-hot);
+    font-size: 4rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.details {
+    margin: 30px 0;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(224, 33, 138, 0.15);
+    border: 2px dashed var(--barbie-hot);
+}
+
+.highlight-text {
+    color: var(--barbie-hot);
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.barbie-head {
+    width: 100px;
+    height: auto;
+    margin: 20px auto;
+    font-size: 4rem;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 20px;
+    animation: float 3s infinite ease-in-out;
+    pointer-events: none;
+}
+/* FONT STYLES */
+h1 { font-family: 'Great Vibes', cursive; color: var(--barbie-hot); font-size: 4rem; margin: 10px 0; }
+
+.cursive-motto {
+    font-family: 'Great Vibes', cursive;
+    color: var(--barbie-hot);
+    font-size: 2.5rem; /* Large and elegant */
+    margin-top: 20px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+    50% { transform: translateY(-20px) rotate(10deg); opacity: 0.7; }
+    100% { transform: translateY(-40px) rotate(-10deg); opacity: 0; }
+}
